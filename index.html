@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+     <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="card">
+       <h1>Регистрация</h1>
+        <p class="subtitle">Заполните данные</p>
+
+        <form id="register-form">
+            <div class="field">
+                <label for="lastName">Фамилия</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Иванов" required>
+            </div>
+
+            <div class="field">
+                <label for="firstName">Имя</label>
+                <input type="text" id="firstName" name="firstName" placeholder="Иван" required>
+            </div>
+
+            <div class="field">
+                <label for="middleName">Отчество</label>
+                <input type="text" id="middleName" name="middleName" placeholder="Иванович">
+            </div>
+
+            <div class="field">
+                <label for="password">Пароль</label>
+                <input type="text" id="password" name="password" placeholder="Пароль">
+            </div>
+
+
+            <button type="submit" class="btn">Зарегистрироваться</button>
+
+            <!-- Сообщение под кнопкой -->
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="toast">
+        <span id="toast-text"></span>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
