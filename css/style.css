@@ -1,147 +1,226 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { box-sizing: border-box; }
+
+:root {
+    --bg: #05060a;
+    --bg-2: #0a0d18;
+    --panel: rgba(12, 16, 28, 0.72);
+    --panel-border: rgba(0, 240, 255, 0.35);
+
+    --cyan: #00f0ff;
+    --magenta: #ff2bd6;
+    --purple: #8a2be2;
+    --lime: #b6ff00;
+    --text: #d8f6ff;
+    --muted: rgba(216, 246, 255, 0.55);
+
+    --glow-cyan: 0 0 8px rgba(0, 240, 255, 0.9),
+                 0 0 24px rgba(0, 240, 255, 0.45);
+    --glow-magenta: 0 0 8px rgba(255, 43, 214, 0.9),
+                    0 0 24px rgba(255, 43, 214, 0.45);
+}
+
+html, body { height: 100%; }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 1rem;
-    color: #333;
+    padding: 60px 20px;
+    font-family: "Rajdhani", system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 50% 30%, #0a0d18 0%, #05060a 60%, #000 100%);
+    overflow-x: hidden;
+    position: relative;
 }
 
+
+
+/* ===== Раскладка ===== */
+.layout {
+    width: 100%;
+    max-width: 480px;
+    margin-left: 0;      /* ← до упора влево */
+    margin-right: auto;
+    display: flex;
+    justify-content: flex-start;
+}
+
+
+/* ===== Карточка ===== */
 .card {
-    background: #fff;
+    position: relative;
     width: 100%;
-    max-width: 400px;
-    padding: 2.5rem 2rem;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-    animation: appear 0.4s ease;
+    padding: 46px 34px 36px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.08),
+        0 0 40px rgba(0, 240, 255, 0.15),
+        0 30px 80px rgba(0, 0, 0, 0.6),
+        inset 0 0 60px rgba(0, 240, 255, 0.04);
+    animation: cardIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(6px); }
+    to   { opacity: 1; transform: translateY(0) scale(1);    filter: blur(0); }
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to   { opacity: 1; transform: translateY(0); }
+
+
+/* ===== Поля ===== */
+.field {
+    position: relative;
+    margin-bottom: 22px;
 }
 
-h1 {
-    font-size: 1.8rem;
-    text-align: center;
-    margin-bottom: 0.4rem;
-    color: #1a1a2e;
-}
-
-.subtitle {
-    text-align: center;
-    color: #777;
-    font-size: 0.95rem;
-    margin-bottom: 1.8rem;
-}
-
-.field { margin-bottom: 1.2rem; }
-
-label {
+.field label {
     display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 0.4rem;
-    color: #444;
+    margin-bottom: 8px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    opacity: 0.85;
 }
 
-input {
+.field input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    border: 1.5px solid #ddd;
-    border-radius: 10px;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    padding: 13px 14px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-radius: 2px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.field input::placeholder {
+    color: rgba(216, 246, 255, 0.25);
+    font-weight: 400;
+}
+.field input:focus {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.04);
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.4),
+        0 0 20px rgba(0, 240, 255, 0.25),
+        inset 0 0 12px rgba(0, 240, 255, 0.08);
 }
 
-input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+/* Анимированная линия под полем */
+.field-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    box-shadow: 0 0 8px var(--cyan);
+    transition: width 0.35s ease;
 }
-
-input.invalid { border-color: #e74c3c; }
-
-.btn {
+.field input:focus ~ .field-line {
     width: 100%;
-    padding: 0.85rem;
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* ===== Кнопка ===== */
+.btn {
+    position: relative;
+    width: 100%;
+    margin-top: 12px;
+    padding: 16px 20px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--bg);
+    background: var(--cyan);
     border: none;
-    border-radius: 10px;
+    border-radius: 2px;
     cursor: pointer;
-    transition: transform 0.15s, opacity 0.2s;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgb(0, 0, 0),
+         0 0 0 1px rgb(0, 0, 0),
+        0 0 50px rgb(243, 245, 245);
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition: left 0.5s ease;
+}
+.btn:hover {
+    background: #2bfaff;
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 1),
+        0 0 30px rgba(0, 240, 255, 0.8),
+        0 0 80px rgba(0, 240, 255, 0.35);
+    transform: translateY(-1px);
+}
+.btn:hover::before {
+    left: 100%;
+}
+.btn:active {
+    transform: translateY(1px);
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 1),
+        0 0 12px rgba(0, 240, 255, 0.6);
 }
 
-.btn:hover { opacity: 0.92; }
-.btn:active { transform: scale(0.98); }
 
-/* --- Сообщение под кнопкой --- */
-.message {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 1rem;
-    font-weight: 600;
-    min-height: 1.4em;
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-}
 
-.message.show { opacity: 1; transform: translateY(0); }
-
-.message.success { color: #27ae60; }
-.message.error   { color: #e74c3c; }
-
-/* --- Всплывающее уведомление (toast) --- */
+/* ===== Тост ===== */
 .toast {
     position: fixed;
-    top: 24px;
     left: 50%;
-    transform: translate(-50%, -120%);
-    background: #27ae60;
-    color: #fff;
-    padding: 1rem 1.6rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 1rem;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    opacity: 0;
-    transition: transform 0.4s ease, opacity 0.4s ease;
-    pointer-events: none;
-}
-
-.toast::before {
-    content: "✓";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    bottom: 32px;
+    transform: translate(-50%, 150%);
+    z-index: 20;
+    max-width: 90vw;
+    padding: 14px 26px;
+    font-family: "Orbitron", sans-serif;
     font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--cyan);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 1px rgba(0, 240, 255, 0.9),
+        0 0 30px rgba(0, 240, 255, 0.7),
+        0 20px 50px rgba(0, 0, 0, 0.7);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s;
+    opacity: 0;
 }
-
 .toast.show {
     transform: translate(-50%, 0);
     opacity: 1;
 }
 
-@media (max-width: 480px) {
-    .card { padding: 2rem 1.4rem; }
-    h1 { font-size: 1.5rem; }
-    .toast { width: calc(100% - 2rem); justify-content: center; }
+/* ===== Адаптив ===== */
+@media (max-width: 520px) {
+    body { padding: 40px 14px; }
+    .card { padding: 38px 22px 28px; }
+    h1 { font-size: 1.5rem; letter-spacing: 0.08em; }
+    .subtitle { font-size: 0.85rem; margin-bottom: 24px; }
+    .card-badge { left: 14px; font-size: 0.62rem; }
 }
