@@ -10,12 +10,9 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Фоновая сетка-перспектива -->
     <div class="grid-bg" aria-hidden="true"></div>
-    <!-- Неоновые пятна -->
     <div class="glow glow-1" aria-hidden="true"></div>
     <div class="glow glow-2" aria-hidden="true"></div>
-    <!-- Скан-линии -->
     <div class="scanlines" aria-hidden="true"></div>
 
     <div class="layout">
@@ -24,65 +21,61 @@
             <div class="card-corner tr" aria-hidden="true"></div>
             <div class="card-corner bl" aria-hidden="true"></div>
             <div class="card-corner br" aria-hidden="true"></div>
-
             
-
             <h1 data-text="РЕГИСТРАЦИЯ">РЕГИСТРАЦИЯ</h1>
             
-
             <form id="register-form">
                 <div class="field">
                     <label for="lastName">Фамилия</label>
-                    <input type="text" id="firstName" name="firstName" 
-                    placeholder="Иван" required 
-                    maxlength="30" 
-                    pattern="[А-Яа-яA-Za-z\s\-]+" 
-                    title="Только буквы, дефисы и пробелы">
+                    <input type="text" id="lastName" name="lastName" 
+                           placeholder="Иванов" required 
+                           maxlength="30"
+                           pattern="[А-Яа-яA-Za-z\s\-]+"
+                           title="Только буквы, дефисы и пробелы">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="firstName">Имя</label>
                     <input type="text" id="firstName" name="firstName" 
-                    placeholder="Иван" required 
-                    maxlength="30" 
-                    pattern="[А-Яа-яA-Za-z\s\-]+" 
-                    title="Только буквы, дефисы и пробелы">
+                           placeholder="Иван" required 
+                           maxlength="30"
+                           pattern="[А-Яа-яA-Za-z\s\-]+"
+                           title="Только буквы, дефисы и пробелы">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="middleName">Отчество</label>
-                    <input type="text" id="firstName" name="firstName" 
-                    placeholder="Иван" required 
-                    maxlength="30" 
-                    pattern="[А-Яа-яA-Za-z\s\-]+" 
-                    title="Только буквы, дефисы и пробелы">
+                    <input type="text" id="middleName" name="middleName" 
+                           placeholder="Иванович" 
+                           maxlength="30"
+                           pattern="[А-Яа-яA-Za-z\s\-]+"
+                           title="Только буквы, дефисы и пробелы">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="password">Пароль</label>
                     <input type="password" id="password" name="password" 
-                    placeholder="••••••••" required 
-                    minlength="6" maxlength="50">
+                           placeholder="••••••••" required 
+                           minlength="6" maxlength="50">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <button type="submit" class="btn">
                     <span>ЗАРЕГИСТРИРОВАТЬСЯ</span>
                 </button>
-
+                
                 <p id="message" class="message" role="status" aria-live="polite"></p>
             </form>
-            
+
             <div class="auth-switch">
                 <p>Уже зарегистрировались? <a href="login.html" class="link-cyan">Войти</a></p>
             </div>
         </main>
     </div>
 
-    <!-- Всплывающее уведомление -->
     <div id="toast" class="toast">
         <span id="toast-text"></span>
     </div>
