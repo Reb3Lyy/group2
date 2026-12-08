@@ -30,13 +30,31 @@
             <form id="login-form">
                 <div class="field">
                     <label for="lastName">Фамилия</label>
-                    <input type="text" id="lastName" name="lastName" placeholder="Иванов" required>
+                    <input type="text" id="firstName" name="firstName" 
+                    placeholder="Иван" required 
+                    maxlength="30" 
+                    pattern="[А-Яа-яA-Za-z\s\-]+" 
+                    title="Только буквы, дефисы и пробелы">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="firstName">Имя</label>
-                    <input type="text" id="firstName" name="firstName" placeholder="Иван" required>
+                    <input type="text" id="firstName" name="firstName" 
+                    placeholder="Иван" required 
+                    maxlength="30" 
+                    pattern="[А-Яа-яA-Za-z\s\-]+" 
+                    title="Только буквы, дефисы и пробелы">
+                    <span class="field-line" aria-hidden="true"></span>
+                </div>
+                
+                <div class="field">
+                    <label for="middleName">Отчество</label>
+                    <input type="text" id="firstName" name="firstName" 
+                    placeholder="Иван" required 
+                    maxlength="30" 
+                    pattern="[А-Яа-яA-Za-z\s\-]+" 
+                    title="Только буквы, дефисы и пробелы">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
@@ -53,12 +71,8 @@
                 <p id="message" class="message" role="status" aria-live="polite"></p>
             </form>
 
-            <!-- Ссылка обратно на регистрацию -->
-            <div class="login-link">
-                <span class="login-text">Нет аккаунта?</span>
-                <a href="index.html" class="btn btn-ghost">
-                    <span>ЗАРЕГИСТРИРОВАТЬСЯ</span>
-                </a>
+            <div class="auth-switch">
+            <p>Нет аккаунта? <a href="index.html" class="link-cyan">Зарегистрироваться</a></p>
             </div>
         </main>
     </div>
