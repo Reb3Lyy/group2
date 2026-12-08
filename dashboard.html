@@ -3,90 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEO Command Center</title>
+    <title>NEO Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="cyber-dashboard">
-    
-    <!-- Фоновая сетка -->
-    <div class="grid-bg"></div>
+<body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
 
-    <div class="dashboard-layout">
-        <!-- Сайдбар -->
-        <aside class="cyber-sidebar">
-            <div class="logo-glitch" data-text="NEO">NEO</div>
+    <div class="layout">
+        <main class="card dashboard-card">
+            <div class="card-corner tl" aria-hidden="true"></div>
+            <div class="card-corner tr" aria-hidden="true"></div>
+            <div class="card-corner bl" aria-hidden="true"></div>
+            <div class="card-corner br" aria-hidden="true"></div>
             
-            <nav class="cyber-nav">
-                <a href="#" class="nav-link active"><span class="icon">◈</span> Обзор</a>
-                <a href="#" class="nav-link"><span class="icon">◉</span> Аналитика</a>
-                <a href="#" class="nav-link"><span class="icon">▣</span> Проекты</a>
-                <a href="#" class="nav-link"><span class="icon">⚙</span> Система</a>
-            </nav>
-
-            <div class="user-profile-mini">
-                <div class="avatar-ring"></div>
-                <div class="user-info">
-                    <span class="name" id="dash-user-name">Пользователь</span>
-                    <span class="status">ONLINE</span>
-                </div>
-                <button onclick="window.location.href='index.html'" class="logout-btn">↺</button>
-            </div>
-        </aside>
-
-        <!-- Основной контент -->
-        <main class="cyber-main">
-            <header class="top-hud">
-                <h1>ПАНЕЛЬ УПРАВЛЕНИЯ</h1>
-                <div class="system-time" id="clock">00:00:00</div>
-            </header>
-
-            <div class="widgets-grid">
-                <!-- Виджет 1: Статус -->
-                <div class="glass-card status-card">
-                    <h3>СТАТУС ЯДРА</h3>
-                    <div class="pulse-indicator"></div>
-                    <p class="big-stat">АКТИВНО</p>
-                    <small>Аптайм: 99.9%</small>
-                </div>
-
-                <!-- Виджет 2: Данные -->
-                <div class="glass-card data-card">
-                    <h3>ПОТОК ДАННЫХ</h3>
-                    <div class="progress-bar">
-                        <div class="fill" style="width: 75%"></div>
-                    </div>
-                    <p>Загрузка канала: 750 TB/s</p>
-                </div>
-
-                <!-- Виджет 3: Задачи -->
-                <div class="glass-card task-card">
-                    <h3>АКТИВНЫЕ ЗАДАЧИ</h3>
-                    <ul class="task-list">
-                        <li><span class="dot green"></span> Синхронизация БД</li>
-                        <li><span class="dot yellow"></span> Обновление ключей</li>
-                        <li><span class="dot blue"></span> Проверка целостности</li>
-                    </ul>
+            <h1 data-text="ЛИЧНЫЙ КАБИНЕТ">ЛИЧНЫЙ КАБИНЕТ</h1>
+            
+            <div class="dashboard-content">
+                <h2 id="welcome-msg">Приветствую, Оператор</h2>
+                <p class="subtitle">Система NEO активна. Все протоколы безопасности работают в штатном режиме.</p>
+                
+                <div class="dashboard-nav">
+                    <a href="#" class="dash-btn active">Обзор</a>
+                    <a href="#" class="dash-btn">Профиль</a>
+                    <a href="#" class="dash-btn">Настройки</a>
                 </div>
                 
-                <!-- Большая карта приветствия -->
-                <div class="glass-card welcome-card">
-                    <h2 id="welcome-msg">Добро пожаловать в систему</h2>
-                    <p>Все протоколы безопасности активны. Ожидание команд оператора.</p>
-                    <button class="cyber-btn">ИНИЦИАЛИЗИРОВАТЬ ПРОТОКОЛ</button>
+                <div class="auth-switch">
+                    <p><a href="index.html" class="link-cyan">← Вернуться к регистрации</a></p>
                 </div>
             </div>
         </main>
     </div>
 
     <script src="js/dashboard.js"></script>
-    <script>
-        // Простые часы для атмосферы
-        setInterval(() => {
-            const now = new Date();
-            document.getElementById('clock').innerText = now.toLocaleTimeString('ru-RU');
-        }, 1000);
-    </script>
 </body>
 </html>
