@@ -10,13 +10,15 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Те же фоновые элементы, что и на регистрации -->
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="glow glow-1" aria-hidden="true"></div>
     <div class="glow glow-2" aria-hidden="true"></div>
     <div class="scanlines" aria-hidden="true"></div>
 
     <div class="layout">
-        <main class="card dashboard-card">
+        <main class="card">
+            <!-- Те же декоративные уголки -->
             <div class="card-corner tl" aria-hidden="true"></div>
             <div class="card-corner tr" aria-hidden="true"></div>
             <div class="card-corner bl" aria-hidden="true"></div>
@@ -25,17 +27,15 @@
             <h1 data-text="ЛИЧНЫЙ КАБИНЕТ">ЛИЧНЫЙ КАБИНЕТ</h1>
             
             <div class="dashboard-content">
-                <h2 id="welcome-msg">Приветствую, Оператор</h2>
-                <p class="subtitle">Система NEO активна. Все протоколы безопасности работают в штатном режиме.</p>
+                <p id="welcome-msg" class="welcome-text">Загрузка данных...</p>
                 
-                <div class="dashboard-nav">
-                    <a href="#" class="dash-btn active">Обзор</a>
-                    <a href="#" class="dash-btn">Профиль</a>
-                    <a href="#" class="dash-btn">Настройки</a>
+                <div class="status-block">
+                    <span class="status-indicator"></span>
+                    <span>Система активна</span>
                 </div>
-                
-                <div class="auth-switch">
-                    <p><a href="index.html" class="link-cyan">← Вернуться к регистрации</a></p>
+
+                <div class="auth-switch" style="margin-top: 40px;">
+                    <p><a href="index.html" class="link-cyan">← Выход из системы</a></p>
                 </div>
             </div>
         </main>
