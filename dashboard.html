@@ -3,81 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEO Dashboard</title>
+    <title>NEO</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="hacker-theme full-screen-dash">
-    
-    <!-- Матрица на ВЕСЬ ЭКРАН -->
-    <canvas id="matrix-bg"></canvas>
-    <div class="scanlines"></div>
+<body class="hacker-theme raw-dash">
 
-    <div class="dash-layout">
-        <!-- ЛЕВЫЙ СТОЛБИК НА ВСЮ ВЫСОТУ -->
-        <aside class="left-column">
-            <div class="logo-area">NEO</div>
-            <nav class="side-buttons">
-                <button class="side-btn active">🏠 Главная</button>
-                <button class="side-btn">📊 Статистика</button>
-                <button class="side-btn">📁 Файлы</button>
-                <button class="side-btn">💬 Чат</button>
-            </nav>
-            <div class="spacer"></div>
-            <button class="side-btn logout" onclick="window.location.href='index.html'">🚪 Выход</button>
+    <canvas id="matrix-bg"></canvas>
+
+   <header class="raw-header">
+    <div class="logo">NEO_</div>
+    <div class="header-right">
+        <a href="#" class="lk-btn">[lk]</a>
+        <span class="user-tag" id="welcome-msg">operator</span>
+        <a href="index.html" class="exit-btn">[exit]</a>
+    </div>
+    </header>
+
+    <div class="raw-layout">
+        <aside class="raw-sidebar">
+            <div class="tab-group">
+                <button class="raw-tab active">
+                    <span class="tab-num">01</span>
+                    <span class="tab-label">home</span>
+                </button>
+                <button class="raw-tab">
+                    <span class="tab-num">02</span>
+                    <span class="tab-label">data</span>
+                </button>
+                <button class="raw-tab">
+                    <span class="tab-num">03</span>
+                    <span class="tab-label">net</span>
+                </button>
+                <button class="raw-tab">
+                    <span class="tab-num">04</span>
+                    <span class="tab-label">sys</span>
+                </button>
+            </div>
         </aside>
 
-        <!-- ПРАВАЯ ЧАСТЬ НА ВСЮ ШИРИНУ И ВЫСОТУ -->
-        <div class="right-area">
-            <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
-            <header class="top-info-bar">
-                <div class="info-block">
-                    <h2 id="welcome-msg">Добро пожаловать</h2>
-                    <p class="sub-info">Система активна • Версия 2.4.1</p>
-                </div>
-                <button class="lk-btn">ЛИЧНЫЙ КАБИНЕТ</button>
-            </header>
-
-            <!-- ЦЕНТР (занимает всё оставшееся место) -->
-            <main class="center-content">
-                <div class="text-block">
-                    <h3>Оперативная сводка</h3>
-                    <p>Все системы функционируют в штатном режиме. Ожидание входящих данных от внешних узлов...</p>
-                </div>
-                
-                <!-- Если нужно видео, раскомментируй: -->
-                <!-- 
-                <div class="video-container">
-                    <video controls autoplay muted loop src="assets/video.mp4"></video>
-                </div> 
-                -->
-            </main>
-        </div>
+        <main class="raw-content">
+            <!-- Пусто, наполним позже -->
+        </main>
     </div>
 
     <script src="js/dashboard.js"></script>
     <script>
         const c = document.getElementById('matrix-bg');
         const ctx = c.getContext('2d');
-        
-        function resizeCanvas() {
-            c.width = window.innerWidth;
-            c.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
         const cols = Math.floor(c.width / 20);
         const drops = Array(cols).fill(1);
-        
         function draw() {
-            ctx.fillStyle = 'rgba(5, 6, 10, 0.1)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
             ctx.fillRect(0, 0, c.width, c.height);
-            ctx.fillStyle = '#0f0'; 
-            ctx.font = '15px monospace';
-            
+            ctx.fillStyle = '#0f0';
+            ctx.font = '14px monospace';
             for(let i=0; i<drops.length; i++) {
                 ctx.fillText(String.fromCharCode(0x30A0 + Math.random()*96), i*20, drops[i]*20);
                 if(drops[i]*20 > c.height && Math.random()>0.98) drops[i]=0;
@@ -85,6 +68,7 @@
             }
         }
         setInterval(draw, 50);
+        window.addEventListener('resize', () => { c.width = window.innerWidth; c.height = window.innerHeight; });
     </script>
 </body>
 </html>
