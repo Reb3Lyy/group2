@@ -27,7 +27,7 @@
             
             <h1 data-text="РЕГИСТРАЦИЯ">РЕГИСТРАЦИЯ</h1>
             
-            <form id="register-form">
+            <form id="register-form" method="post" action="/api/register">
                 <div class="field">
                     <label for="lastName">Фамилия</label>
                     <input type="text" id="lastName" name="lastName" 
@@ -37,13 +37,21 @@
                 </div>
 
                 <div class="field">
-                    <label for="firstName">Имя</label>
-                    <input type="text" id="firstName" name="firstName" 
-                           placeholder="Иван" required 
-                           maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
-                    <span class="field-line" aria-hidden="true"></span>
-                </div>
-
+        <label for="password">Пароль</label>
+ <input
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Пароль"
+    required
+    minlength="8"
+    maxlength="50"
+    autocomplete="new-password"
+    spellcheck="false"
+    autocapitalize="none"
+  >
+  <span class="field-line" aria-hidden="true"></span>
+</div>
                 <div class="field">
                     <label for="middleName">Отчество</label>
                     <input type="text" id="middleName" name="middleName" 
