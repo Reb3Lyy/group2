@@ -6,41 +6,85 @@
     <title>NEO Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <!-- Те же фоновые элементы, что и на регистрации -->
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="glow glow-1" aria-hidden="true"></div>
-    <div class="glow glow-2" aria-hidden="true"></div>
-    <div class="scanlines" aria-hidden="true"></div>
+<body class="hacker-theme full-screen-dash">
+    
+    <!-- Матрица на ВЕСЬ ЭКРАН -->
+    <canvas id="matrix-bg"></canvas>
+    <div class="scanlines"></div>
 
-    <div class="layout">
-        <main class="card">
-            <!-- Те же декоративные уголки -->
-            <div class="card-corner tl" aria-hidden="true"></div>
-            <div class="card-corner tr" aria-hidden="true"></div>
-            <div class="card-corner bl" aria-hidden="true"></div>
-            <div class="card-corner br" aria-hidden="true"></div>
-            
-            <h1 data-text="ЛИЧНЫЙ КАБИНЕТ">ЛИЧНЫЙ КАБИНЕТ</h1>
-            
-            <div class="dashboard-content">
-                <p id="welcome-msg" class="welcome-text">Загрузка данных...</p>
+    <div class="dash-layout">
+        <!-- ЛЕВЫЙ СТОЛБИК НА ВСЮ ВЫСОТУ -->
+        <aside class="left-column">
+            <div class="logo-area">NEO</div>
+            <nav class="side-buttons">
+                <button class="side-btn active">🏠 Главная</button>
+                <button class="side-btn">📊 Статистика</button>
+                <button class="side-btn">📁 Файлы</button>
+                <button class="side-btn">💬 Чат</button>
+            </nav>
+            <div class="spacer"></div>
+            <button class="side-btn logout" onclick="window.location.href='index.html'">🚪 Выход</button>
+        </aside>
+
+        <!-- ПРАВАЯ ЧАСТЬ НА ВСЮ ШИРИНУ И ВЫСОТУ -->
+        <div class="right-area">
+            <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+            <header class="top-info-bar">
+                <div class="info-block">
+                    <h2 id="welcome-msg">Добро пожаловать</h2>
+                    <p class="sub-info">Система активна • Версия 2.4.1</p>
+                </div>
+                <button class="lk-btn">ЛИЧНЫЙ КАБИНЕТ</button>
+            </header>
+
+            <!-- ЦЕНТР (занимает всё оставшееся место) -->
+            <main class="center-content">
+                <div class="text-block">
+                    <h3>Оперативная сводка</h3>
+                    <p>Все системы функционируют в штатном режиме. Ожидание входящих данных от внешних узлов...</p>
+                </div>
                 
-                <div class="status-block">
-                    <span class="status-indicator"></span>
-                    <span>Система активна</span>
-                </div>
-
-                <div class="auth-switch" style="margin-top: 40px;">
-                    <p><a href="index.html" class="link-cyan">← Выход из системы</a></p>
-                </div>
-            </div>
-        </main>
+                <!-- Если нужно видео, раскомментируй: -->
+                <!-- 
+                <div class="video-container">
+                    <video controls autoplay muted loop src="assets/video.mp4"></video>
+                </div> 
+                -->
+            </main>
+        </div>
     </div>
 
     <script src="js/dashboard.js"></script>
+    <script>
+        const c = document.getElementById('matrix-bg');
+        const ctx = c.getContext('2d');
+        
+        function resizeCanvas() {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const cols = Math.floor(c.width / 20);
+        const drops = Array(cols).fill(1);
+        
+        function draw() {
+            ctx.fillStyle = 'rgba(5, 6, 10, 0.1)';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#0f0'; 
+            ctx.font = '15px monospace';
+            
+            for(let i=0; i<drops.length; i++) {
+                ctx.fillText(String.fromCharCode(0x30A0 + Math.random()*96), i*20, drops[i]*20);
+                if(drops[i]*20 > c.height && Math.random()>0.98) drops[i]=0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 50);
+    </script>
 </body>
 </html>

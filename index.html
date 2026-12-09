@@ -9,11 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <!-- Холст для эффекта матрицы -->
+<body class="hacker-theme"> <!-- Класс для зеленой темы -->
+    
     <canvas id="matrix"></canvas>
     
-    <!-- Остальные фоновые элементы -->
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="glow glow-1" aria-hidden="true"></div>
     <div class="glow glow-2" aria-hidden="true"></div>
@@ -33,9 +32,7 @@
                     <label for="lastName">Фамилия</label>
                     <input type="text" id="lastName" name="lastName" 
                            placeholder="Иванов" required 
-                           maxlength="30"
-                           pattern="[А-Яа-яA-Za-z\s\-]+"
-                           title="Только буквы, дефисы и пробелы">
+                           maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
@@ -43,31 +40,26 @@
                     <label for="firstName">Имя</label>
                     <input type="text" id="firstName" name="firstName" 
                            placeholder="Иван" required 
-                           maxlength="30"
-                           pattern="[А-Яа-яA-Za-z\s\-]+"
-                           title="Только буквы, дефисы и пробелы">
+                           maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="middleName">Отчество</label>
                     <input type="text" id="middleName" name="middleName" 
-                           placeholder="Иванович" 
-                           maxlength="30"
-                           pattern="[А-Яа-яA-Za-z\s\-]+"
-                           title="Только буквы, дефисы и пробелы">
+                           placeholder="Иванович" maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
                 <div class="field">
                     <label for="password">Пароль</label>
                     <input type="password" id="password" name="password" 
-                           placeholder="••••••••" required 
-                           minlength="6" maxlength="50">
+                           placeholder="••••••••" required minlength="6" maxlength="50">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
 
-                <button type="submit" class="btn">
+                <!-- Скругленная кнопка -->
+                <button type="submit" class="btn rounded-btn">
                     <span>ЗАРЕГИСТРИРОВАТЬСЯ</span>
                 </button>
                 
@@ -75,7 +67,7 @@
             </form>
 
             <div class="auth-switch">
-                <p>Уже зарегистрировались? <a href="login.html" class="link-cyan">Войти</a></p>
+                <p>Уже есть аккаунт? <a href="login.html" class="link-cyan">Войти</a></p>
             </div>
         </main>
     </div>
@@ -85,51 +77,31 @@
     </div>
 
     <script src="js/script.js"></script>
-    <!-- Скрипт матрицы -->
     <script>
+        // Matrix Effect Script
         const canvas = document.getElementById('matrix');
         const ctx = canvas.getContext('2d');
-
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-
-        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
-        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const nums = '0123456789';
-        const alphabet = katakana + latin + nums;
-
-        const fontSize = 16;
+        const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const fontSize = 14;
         const columns = canvas.width / fontSize;
-        const drops = [];
+        const drops = Array(Math.floor(columns)).fill(1);
 
-        for(let x = 0; x < columns; x++) {
-            drops[x] = 1;
-        }
-
-        function draw() {
-            ctx.fillStyle = 'rgba(5, 6, 10, 0.05)'; // Полупрозрачный черный для следа
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 6, 10, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#0F0'; // Зеленый текст (или можно var(--cyan))
+            ctx.fillStyle = '#0F0'; // Зеленый цвет матрицы
             ctx.font = fontSize + 'px monospace';
-
-            for(let i = 0; i < drops.length; i++) {
-                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
                 ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975){
-                    drops[i] = 0;
-                }
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
-
-        setInterval(draw, 30);
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
+        setInterval(drawMatrix, 35);
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
     </script>
 </body>
 </html>
