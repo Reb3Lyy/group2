@@ -9,10 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="hacker-theme"> <!-- Класс для зеленой темы -->
-    
+<body class="hacker-theme">
     <canvas id="matrix"></canvas>
-    
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="glow glow-1" aria-hidden="true"></div>
     <div class="glow glow-2" aria-hidden="true"></div>
@@ -24,66 +22,38 @@
             <div class="card-corner tr" aria-hidden="true"></div>
             <div class="card-corner bl" aria-hidden="true"></div>
             <div class="card-corner br" aria-hidden="true"></div>
-            
+
             <h1 data-text="РЕГИСТРАЦИЯ">РЕГИСТРАЦИЯ</h1>
-            
-            <form id="register-form" method="post" action="/api/register">
+
+            <form id="register-form">
                 <div class="field">
                     <label for="lastName">Фамилия</label>
-                    <input type="text" id="lastName" name="lastName" 
-                           placeholder="Иванов" required 
-                           maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
+                    <input type="text" id="lastName" name="lastName" placeholder="Иванов" required maxlength="30">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
-
-                 <div class="field">
-                    <label for="lastName">Имя</label>
-                    <input type="text" id="lastName" name="firstName" 
-                           placeholder="Иванов" required 
-                           maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
-                    <span class="field-line" aria-hidden="true"></span>
-                </div>
-
                 <div class="field">
-        <label for="password">Пароль</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Пароль"
-                required
-                minlength="8"
-                maxlength="50"
-                autocomplete="new-password"
-                spellcheck="false"
-                autocapitalize="none"
-            >
-        <span class="field-line" aria-hidden="true"></span>
-        </div>
+                    <label for="firstName">Имя</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Иван" required maxlength="30">
+                    <span class="field-line" aria-hidden="true"></span>
+                </div>
                 <div class="field">
                     <label for="middleName">Отчество</label>
-                    <input type="text" id="middleName" name="middleName" 
-                           placeholder="Иванович" maxlength="30" pattern="[А-Яа-яA-Za-z\s\-]+">
+                    <input type="text" id="middleName" name="middleName" placeholder="Иванович" maxlength="30">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
-
                 <div class="field">
                     <label for="password">Пароль</label>
-                    <input type="password" id="password" name="password" 
-                           placeholder="••••••••" required minlength="6" maxlength="50">
+                    <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6" maxlength="50">
                     <span class="field-line" aria-hidden="true"></span>
                 </div>
-
-                <!-- Скругленная кнопка -->
                 <button type="submit" class="btn rounded-btn">
                     <span>ЗАРЕГИСТРИРОВАТЬСЯ</span>
                 </button>
-                
                 <p id="message" class="message" role="status" aria-live="polite"></p>
             </form>
 
             <div class="auth-switch">
-                <p>Уже есть аккаунт? <a href="login.html" class="link-cyan">Войти</a></p>
+                <p>Уже зарегистрировались? <a href="login.html" class="link-cyan">Войти</a></p>
             </div>
         </main>
     </div>
@@ -94,29 +64,26 @@
 
     <script src="js/script.js"></script>
     <script>
-        // Matrix Effect Script
         const canvas = document.getElementById('matrix');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリ0123456789ABCDEF';
         const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        function drawMatrix() {
+        const cols = Math.floor(canvas.width / fontSize);
+        const drops = Array(cols).fill(1);
+        function draw() {
             ctx.fillStyle = 'rgba(5, 6, 10, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#0F0'; // Зеленый цвет матрицы
+            ctx.fillStyle = '#0F0';
             ctx.font = fontSize + 'px monospace';
             for (let i = 0; i < drops.length; i++) {
-                const text = chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
                 if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
-        setInterval(drawMatrix, 35);
+        setInterval(draw, 35);
         window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
     </script>
 </body>
