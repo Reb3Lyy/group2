@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS://ROOT — DASHBOARD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="raw-dash hacker-theme">
+
+    <!-- ===== HEADER ===== -->
+    <header class="raw-header">
+        <div class="logo">SYS://ROOT</div>
+        <div class="header-right">
+            <span class="user-tag" id="userTag">guest</span>
+            <a href="#" class="lk-btn" id="lkBtn">Личный кабинет</a>
+            <a href="#" class="exit-btn" id="logoutBtn">[ ВЫХОД ]</a>
+        </div>
+    </header>
+
+    <!-- ===== LAYOUT ===== -->
+    <div class="raw-layout">
+        <!-- Sidebar -->
+        <aside class="raw-sidebar">
+            <div class="tab-group">
+                <button class="raw-tab active" data-tab="overview">
+                    <span class="tab-num">01</span>
+                    <span class="tab-label">Обзор</span>
+                </button>
+                <button class="raw-tab" data-tab="profile">
+                    <span class="tab-num">02</span>
+                    <span class="tab-label">Профиль</span>
+                </button>
+                <button class="raw-tab" data-tab="logs">
+                    <span class="tab-num">03</span>
+                    <span class="tab-label">Логи</span>
+                </button>
+                <button class="raw-tab" data-tab="settings">
+                    <span class="tab-num">04</span>
+                    <span class="tab-label">Настройки</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <main class="raw-content">
+
+            <!-- ===== TAB: OVERVIEW ===== -->
+            <section data-panel="overview">
+                <div class="content-grid">
+
+                    <div class="grid-item large">
+                        <div class="item-header">// СИСТЕМА_ТЕРМИНАЛ</div>
+                        <div class="terminal-text">
+                            <p>&gt; подключение установлено<span class="cursor">_</span></p>
+                            <p>&gt; доступ разрешён</p>
+                            <p>&gt; привет, <span id="termUser">user</span></p>
+                            <p>&gt; шифрование: AES-256</p>
+                            <p>&gt; канал: защищён</p>
+                            <p>&gt; ожидание команд<span class="cursor">_</span></p>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value" id="mOnline">0</span>
+                            <span class="metric-unit">онлайн</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-item">
+                        <div class="item-header">// ПОЛЬЗОВАТЕЛИ</div>
+                        <div class="metric">
+                            <span class="metric-value" id="mUsers">0</span>
+                            <span class="metric-unit">всего</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-item">
+                        <div class="item-header">// ВАШИ ВХОДЫ</div>
+                        <div class="metric">
+                            <span class="metric-value" id="mLogins">0</span>
+                            <span class="metric-unit">сессий</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-item wide">
+                        <div class="item-header">// АКТИВНОСТЬ (последние события)</div>
+                        <div class="log-entries" id="recentLogs">
+                            <div class="log-entry"><span class="log-time">--:--:--</span> загрузка...</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ===== TAB: PROFILE ===== -->
+            <section data-panel="profile" hidden>
+                <div class="grid-item" style="max-width:600px">
+                    <div class="item-header">// ПРОФИЛЬ</div>
+                    <div class="terminal-text" id="profileBox">
+                        <p>&gt; загрузка...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: LOGS ===== -->
+            <section data-panel="logs" hidden>
+                <div class="grid-item">
+                    <div class="item-header">// ПОЛНЫЙ ЖУРНАЛ</div>
+                    <div class="log-entries" id="allLogs">
+                        <div class="log-entry"><span class="log-time">--:--:--</span> загрузка...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: SETTINGS ===== -->
+            <section data-panel="settings" hidden>
+                <div class="grid-item" style="max-width:600px">
+                    <div class="item-header">// НАСТРОЙКИ</div>
+                    <div class="terminal-text">
+                        <p>&gt; тема: hacker-green</p>
+                        <p>&gt; шифрование: включено</p>
+                        <p>&gt; уведомления: вкл</p>
+                        <p>&gt; версия ядра: v1.0.4</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span id="toast-text"></span>
+    </div>
+
+<script>
+(function () {
+    'use strict';
+
+    const $ = (s) => document.querySelector(s);
+    const toast = $('#toast');
+    const toastText = $('#toast-text');
+    let toastTimer = null;
+
+    function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({
+            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }[c]));
+    }
+
+    function fmtTime(ts) {
+        if (!ts) return '--:--:--';
+        const t = String(ts).split(' ')[1] || ts;
+        return t.slice(0, 8);
+    }
+
+    async function api(path, opts = {}) {
+        const r = await fetch(path, { credentials: 'same-origin', ...opts });
+        if (r.status === 401) {
+            location.href = '/login.html';
+            throw new Error('unauthorized');
+        }
+        return r.json();
+    }
+
+    // ===== TABS =====
+    document.querySelectorAll('.raw-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.raw-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('[data-panel]').forEach(p => p.hidden = true);
+            tab.classList.add('active');
+            const panel = document.querySelector(`[data-panel="${tab.dataset.tab}"]`);
+            if (panel) panel.hidden = false;
+        });
+    });
+
+    // ===== LOGOUT =====
+    async function doLogout(e) {
+        if (e) e.preventDefault();
+        try { await api('/api/logout', { method: 'POST' }); } catch (_) {}
+        location.href = '/login.html';
+    }
+    $('#logoutBtn').addEventListener('click', doLogout);
+    $('#lkBtn').addEventListener('click', () => {
+        document.querySelector('[data-tab="profile"]').click();
+    });
+
+    // ===== DATA =====
+    async function loadMe() {
+        const res = await api('/api/me');
+        const u = res.user;
+        $('#userTag').textContent = u.fullName;
+        $('#termUser').textContent = u.firstName;
+        $('#profileBox').innerHTML = `
+            <p>&gt; ID: ${u.id}</p>
+            <p>&gt; Фамилия: ${escapeHtml(u.lastName)}</p>
+            <p>&gt; Имя: ${escapeHtml(u.firstName)}</p>
+            <p>&gt; Отчество: ${escapeHtml(u.middleName || '—')}</p>
+            <p>&gt; Создан: ${escapeHtml(u.created_at || '—')}</p>
+            <p>&gt; Последний вход: ${escapeHtml(u.last_login || '—')}</p>
+            <p>&gt; Статус: ${u.is_admin ? 'ADMIN' : 'USER'}</p>
+        `;
+    }
+
+    async function loadStats() {
+        const res = await api('/api/stats');
+        const s = res.stats;
+        $('#mOnline').textContent = s.online;
+        $('#mUsers').textContent  = s.total_users;
+        $('#mLogins').textContent = s.my_logins;
+    }
+
+    async function loadLogs() {
+        const res = await api('/api/logs?limit=25');
+        const html = (res.logs || []).map(l => `
+            <div class="log-entry">
+                <span class="log-time">${fmtTime(l.timestamp)}</span>
+                ${escapeHtml(l.action)}${l.details ? ' — ' + escapeHtml(l.details) : ''}
+            </div>
+        `).join('') || '<div class="log-entry"><span class="log-time">--:--:--</span> пусто</div>';
+
+        $('#allLogs').innerHTML = html;
+        $('#recentLogs').innerHTML = html;
+    }
+
+    (async function init() {
+        try {
+            await loadMe();
+            await Promise.all([loadStats(), loadLogs()]);
+            showToast('Доступ разрешён // добро пожаловать');
+        } catch (e) {
+            console.error(e);
+        }
+        setInterval(() => { loadStats().catch(() => {}); }, 15000);
+    })();
+})();
+</script>
+</body>
+</html>
