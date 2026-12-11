@@ -1,0 +1,63 @@
+-- ============================================================
+--  users.db  —  база данных пользователей SYS://ROOT
+-- ============================================================
+PRAGMA foreign_keys = ON;
+PRAGMA journal_mode = WAL;
+
+-- ---------- Пользователи ----------
+CREATE TABLE IF NOT EXISTS users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    last_name     TEXT    NOT NULL CHECK(length(last_name)  >= 2),
+    first_name    TEXT    NOT NULL CHECK(length(first_name) >= 2),
+    middle_name   TEXT    DEFAULT '',
+    email         TEXT    UNIQUE,
+    password_salt TEXT    NOT NULL,
+    password_hash TEXT    NOT NULL,
+    is_admin      INTEGER NOT NULL DEFAULT 0 CHECK(is_admin IN (0,1)),
+    is_banned     INTEGER NOT NULL DEFAULT 0 CHECK(is_banned IN (0,1)),
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_login    TIMESTAMP,
+    login_count   INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_name   ON users(last_name, first_name);
+CREATE INDEX IF NOT EXISTS idx_users_email  ON users(email);
+
+-- ---------- Логи ----------
+CREATE TABLE IF NOT EXISTS logs (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id   INTEGER,
+    action    TEXT NOT NULL,
+    ip        TEXT,
+    details   TEXT,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_logs_user ON logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_logs_time ON logs(timestamp);
+
+-- ---------- Сессии (для "онлайн") ----------
+CREATE TABLE IF NOT EXISTS sessions (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL,
+    token      TEXT    NOT NULL UNIQUE,
+    ip         TEXT,
+    user_agent TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);
+
+-- ---------- Триггер: обновление last_login / login_count ----------
+CREATE TRIGGER IF NOT EXISTS trg_users_last_login
+AFTER UPDATE OF last_login ON users
+WHEN NEW.last_login IS NOT NULL AND OLD.last_login IS NOT NEW.last_login
+BEGIN
+    UPDATE users
+       SET login_count = login_count + 1
+     WHERE id = NEW.id;
+END;
